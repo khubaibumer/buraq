@@ -213,9 +213,7 @@ namespace buraq {
                         return;
                     }
                 }
-                read_alternative(j, v, index, std::make_index_sequence < Tag::ids.size() >
-                {
-                });
+                read_alternative(j, v, index, std::make_index_sequence<Tag::ids.size()>{});
             }
 
             /// @brief Writes the active alternative of a tagged union (each alternative carries its own tag).
@@ -357,6 +355,7 @@ namespace buraq {
         /// @brief Captures any JSON object as an Unknown alternative (tag left empty; set by the union reader).
         inline void from_json(const nlohmann::json &j, Unknown &v) { v.raw.json = j.dump(); }
 
+        /// @cond INTERNAL
         // --- Capabilities & Metadata ---
         BURAQ_NL_EMPTY(CapabilityMarker)
         BURAQ_NL_TYPE(FileSystemCapabilities, readTextFile, writeTextFile, _meta)
@@ -369,6 +368,7 @@ namespace buraq {
         BURAQ_NL_TYPE(McpCapabilities, http, sse, _meta)
         BURAQ_NL_TYPE(SystemPromptModeCapabilities, override, _meta)
         BURAQ_NL_TYPE(SystemPromptCapabilities, mode, _meta)
+        /// @endcond
 
         // `delete` is a C++ keyword; the member is spelled `delete_`
         /// @brief Serializes SessionCapabilities, mapping member `delete_` to key `delete`.
@@ -395,6 +395,7 @@ namespace buraq {
             ::buraq::detail::nl::get(j, "_meta", v._meta);
         }
 
+        /// @cond INTERNAL
         BURAQ_NL_TYPE(AgentAuthCapabilities, logout, _meta)
         BURAQ_NL_TYPE(AgentCapabilities, loadSession, promptCapabilities, mcpCapabilities, sessionCapabilities, auth,
                       _meta)
@@ -529,6 +530,7 @@ namespace buraq {
         BURAQ_NL_EMPTY(TerminalKillResult)
         BURAQ_NL_TYPE(TerminalReleaseParams, sessionId, terminalId, _meta)
         BURAQ_NL_EMPTY(TerminalReleaseResult)
+        /// @endcond
     } // namespace v1
 
 #undef BURAQ_NL_EXPAND

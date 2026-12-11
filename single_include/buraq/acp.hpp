@@ -4773,7 +4773,7 @@ namespace buraq::transport {
     /// @param in Input stream (defaults to std::cin).
     /// @param out Output stream (defaults to std::cout).
     /// @return 0 when input is exhausted.
-    int run_stdio_agent(Agent & agent, std::istream & in = std::cin, std::ostream & out = std::cout) {
+    int run_stdio_agent(Agent &agent, std::istream &in = std::cin, std::ostream &out = std::cout) {
         // Untie cin/cout and disable stdio sync for fast pipe throughput
         std::ios::sync_with_stdio(false);
         in.tie(nullptr);

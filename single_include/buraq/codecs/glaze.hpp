@@ -88,7 +88,7 @@ namespace buraq::detail {
             }
             using Alt = std::variant_alternative_t<I, Variant>;
             Alt alt{};
-            ec = glz::read < glz::opts{.error_on_unknown_keys = false} > (alt, json).ec;
+            ec = glz::read<glz::opts{.error_on_unknown_keys = false}>(alt, json).ec;
             if (ec == glz::error_code::none) {
                 // tag literals must not alias the temporary input buffer
                 if constexpr (requires { alt.type; }) {
@@ -120,7 +120,7 @@ namespace buraq::detail {
     void glz_read_default_tagged(Variant &value, std::string_view json, glz::error_code &ec) {
         using Tag = buraq::v1::variant_tag<Variant>;
         std::map<std::string, glz::raw_json, std::less<> > obj;
-        ec = glz::read < glz::opts{.error_on_unknown_keys = false} > (obj, json).ec;
+        ec = glz::read<glz::opts{.error_on_unknown_keys = false}>(obj, json).ec;
         if (ec != glz::error_code::none) {
             return;
         }
@@ -430,7 +430,7 @@ namespace buraq {
             std::string_view sv{reinterpret_cast<const char *>(frame.data()), frame.size()};
 
             detail::GlzInboundEnvelope wire{};
-            if (auto ec = glz::read < kReadOpts > (wire, sv); ec) {
+            if (auto ec = glz::read<kReadOpts>(wire, sv); ec) {
                 return unexpected(RpcError::parse_error(glz::format_error(ec, sv)));
             }
 
@@ -477,12 +477,12 @@ namespace buraq {
             }
 
             T value{};
-            if (auto ec = glz::read < kReadOpts > (value, json); ec) {
+            if (auto ec = glz::read<kReadOpts>(value, json); ec) {
                 // Treat `"member": null` like an absent member (retry only on failure: keeps the fast path exact)
                 if (json.find("null") != std::string_view::npos) {
                     const std::string lenient = detail::glz_strip_null_members(json);
                     T retry{};
-                    if (!glz::read < kReadOpts > (retry, lenient)) {
+                    if (!glz::read<kReadOpts>(retry, lenient)) {
                         return retry;
                     }
                 }
@@ -501,7 +501,7 @@ namespace buraq {
         static std::string encode_request(const RequestId &id, std::string_view method, const T &val) {
             std::string out;
             detail::GlzRequestWire<T> wire{.id = id, .method = method, .params = &val};
-            (void) glz::write < kWriteOpts > (wire, out);
+            (void) glz::write<kWriteOpts>(wire, out);
             return out;
         }
 
@@ -514,7 +514,7 @@ namespace buraq {
         static std::string encode_notification(std::string_view method, const T &val) {
             std::string out;
             detail::GlzNotificationWire<T> wire{.method = method, .params = &val};
-            (void) glz::write < kWriteOpts > (wire, out);
+            (void) glz::write<kWriteOpts>(wire, out);
             return out;
         }
 
@@ -527,7 +527,7 @@ namespace buraq {
         static std::string encode_result(const RequestId &id, const T &val) {
             std::string out;
             detail::GlzResultWire<T> wire{.id = id, .result = &val};
-            (void) glz::write < kWriteOpts > (wire, out);
+            (void) glz::write<kWriteOpts>(wire, out);
             return out;
         }
 
@@ -549,7 +549,7 @@ namespace buraq {
                     .data = std::move(data),
                 },
             };
-            (void) glz::write < kWriteOpts > (wire, out);
+            (void) glz::write<kWriteOpts>(wire, out);
             return out;
         }
     };

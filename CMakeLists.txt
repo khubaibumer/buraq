@@ -141,6 +141,7 @@ if (BURAQ_BUILD_TESTS)
     enable_testing()
     if (EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/dispatch_test.cpp")
         add_executable(buraq_dispatch_test tests/dispatch_test.cpp)
+        target_compile_options(buraq_dispatch_test PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/bigobj>)
         target_link_libraries(buraq_dispatch_test PRIVATE
                 buraq::buraq
                 $<$<TARGET_EXISTS:glaze::glaze>:glaze::glaze>
@@ -153,6 +154,7 @@ if (BURAQ_BUILD_TESTS)
                 AND TARGET glaze::glaze AND TARGET nlohmann_json::nlohmann_json)
             add_executable(buraq_single_include_test tests/dispatch_test.cpp)
             target_compile_features(buraq_single_include_test PRIVATE cxx_std_20)
+            target_compile_options(buraq_single_include_test PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/bigobj>)
             target_include_directories(buraq_single_include_test PRIVATE
                     "${CMAKE_CURRENT_SOURCE_DIR}/single_include")
             target_link_libraries(buraq_single_include_test PRIVATE
